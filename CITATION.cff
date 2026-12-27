@@ -4,6 +4,6 @@ authors:
 - family-names: "NATSUME"
   given-names: "Hiroaki"
 title: "Tunny: The Grasshopper optimization tool"
-version: 1.5.3
-date-released: 2026-11-07
+version: 1.6.0
+date-released: 2026-12-27
 url: "https://Tunny.hrntsm.com"
