@@ -11,10 +11,7 @@ For more information about version 0, please check [here](https://github.com/Tun
 ## How to install
 
 1. Go to [Purchase Page](https://tunny.hrntsm.com/purchase), if you need license.
-2. Download the Tunny `yak` file in [Release Page](https://github.com/Tunny-gh/Tunny-v1/releases).
-   - There are several files available, but if you are not particular about the dotnet version, use the following.
-     - Rhino7 users: net48
-     - Rhino8 users: net7.0
+2. Download the Tunny `yak` file in [Release Page](https://github.com/Tunny-gh/Tunny-v1/releases) or Rhino PackageManager.
 3. Drag and drop yak files into Rhino.
 4. Restart Rhino.
 5. That's it - enjoy optimizing with Grasshopper!
