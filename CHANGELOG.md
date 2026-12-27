@@ -6,6 +6,63 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 Please see [here](https://github.com/hrntsm/Tunny/releases) for the data released for each version.
 
+## [1.6.0] -2026-12-27
+
+#### Added
+
+- Added optional early stopping for single-objective optimization on Windows. Choose Best Value Stagnation, Regret Bound or EMMR under Stopping Criteria.
+  - Live Charts show progress toward the stopping threshold. Visualize → Terminator Improvement plots the study history.
+- Added MORBO on Windows for expensive multi-objective problems with numeric variables and optional constraints.
+- Windows Live Charts now support independent logarithmic X and Y axes and show trials that violate constraints as light gray dots.
+  - Logarithmic axes include minor gridlines and tick marks to help read values between powers of ten.
+  - An axis with zero or negative values stays linear and explains why, keeping all points visible.
+- Added commands to the Windows application menu to import settings and remove earlier Tunny versions. Cleanup skips files it cannot remove and shows progress, estimated space freed and any failures.
+- Added named constraints to Fishing and kept support for existing Fish Attribute wiring.
+  - The Constraints input (`Cnsts`) uses turquoise wires and highlights to match Construct Fish Constraints.
+  - Hover over a Fish Constraints value to see each constraint name and value. Construct Fish Constraints and the Fish Constraints parameter have distinct icons.
+  - Missing constraint values in a new evaluation fail the trial and stop optimization.
+- Windows now supports constrained MOEA/D, SPEA-II and HypE. Community Edition includes constrained SPEA-II and HypE.
+- MOEA/D on Windows now offers Exploitation Default (Polynomial mutation and SBX crossover) and Exploration Default (Uniform mutation and UNDX crossover).
+- NSGA-III now offers Polynomial mutation with adjustable Eta on Windows and Mac. Uniform remains the default.
+
+#### Changed
+
+- Windows now installs all bundled Python packages in one batch and shows the current setup step in the status bar.
+- The Windows ribbon now has distinct icons for CMA-ES, Restart CMA-ES, CMA-ES+Refine and MO CMA-ES.
+- Windows now bundles Tunny Dashboard v0.3.0 without the separate MCP server.
+  - Share filters across grouped widgets, compare Pareto fronts, and select representative designs around pinned trials.
+  - Inspect constraint history, export selected Pareto trials, and preview CSV, JSONL, STL and OBJ files offline.
+  - Best results use the constraints recorded on each trial. New evaluations save named constraints even in older Journals. Timestamps with offsets display in local time.
+- Updated to Optuna 5.1 on Windows and on Apple Silicon with Rhino 9.
+- The Python Dashboard now shows named constraints and keeps infeasible trials out of the best results after manual evaluation. Windows and Apple Silicon use the same Dashboard with offline 3DM previews.
+- You can resume or copy studies and save new results in existing Journals that Optuna 5.1 can open, including logs with studies created outside Tunny.
+  - Changing constraint names leaves previous trials unchanged. Duplicate designs are evaluated again when their saved constraint names differ.
+  - Back up the Journal and its artifacts before continuing if you need to return to an earlier version.
+- Convert Result to Tunny Log writes UTC timestamps and requires a new or empty output file.
+- Windows Output and Design Explorer CSV exports now include constraint values and trial start and end times.
+- Windows Hub samplers use named constraints. For numerical single-objective studies with constraints, Auto switches to TPE after 250 completed trials.
+- A full set of evaluated initial trials now starts the next GA trial in generation 1. MOEA/D uses the Hub default for automatic neighborhood size. For three or more objectives, use the same fixed seed from the first run to reproduce neighborhoods on resume.
+- Robust GP checks for input noise before starting optimization.
+- Windows Tunny uses embedded Python 3.14 and keeps settings and Python files in a separate directory for each Tunny version.
+- Use separate updated Rhino SDKs for Rhino 8.36 and Rhino 9 builds, and update the Windows charting and WebView2 dependencies.
+- New Windows builds require Rhino 8.36 or later in the Rhino 8 series, or Rhino 9, running on .NET 10.
+- New macOS builds require Rhino 9 on Apple Silicon and use Rhino's built-in Python 3.13.
+
+#### Removed
+
+- New Construct Fish Attribute components no longer have a Constraint input. Connect Construct Fish Constraints to Fishing's Cnsts input instead. Existing definitions can still supply constraints through Attributes, but cannot use both sources at once.
+- Gaussian mutation is no longer available. If saved settings use it, select Uniform or Polynomial before running that sampler.
+
+#### Fixed
+
+- Fixed a race that could save objective values from a previous trial with the wrong parameters when Ignore Duplicate Sampling was enabled.
+- Updated the offline Python license list to match the package versions and notices distributed on Windows and macOS.
+- Fixed missing embedded layouts that prevented the result file configuration and terms of use dialogs from opening.
+- Fixed a Rhino 8 compatibility issue that prevented Tunny from loading Journal results and converting external results to Tunny logs.
+- Restored transparent backgrounds for the Windows live and analysis charts.
+- Restored trial times and states from Journal updates and copies. Best trials, Pareto fronts and clustering now respect both legacy and named constraints.
+- macOS now reports Python dependency installation failures before opening Tunny.
+
 ## [1.5.3] -2026-11-07
 
 #### Fixed
